@@ -56,9 +56,14 @@ main{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 .vr video{grid-column:1/-1;width:100%;border-radius:12px;margin-top:8px;background:#000;max-height:70vh;object-fit:contain}
 .lav{grid-column:1/-1;width:100%;max-width:360px;border-radius:12px;margin-top:8px}
 .tiles.main{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* que la última fila incompleta quede centrada */
+.tiles{display:flex;flex-wrap:wrap;justify-content:center}
+.tiles>.tile{flex:0 0 calc((100% - 20px)/3)}
+.tiles.main>.tile{flex:0 0 calc((100% - 10px)/2)}
 .tiles.main .tile{flex-direction:row;justify-content:flex-start;text-align:left;min-height:64px;padding:12px 14px;gap:12px;font-size:16px}
 .tiles.main .tile svg{width:28px;height:28px;flex:none}
 @media(min-width:640px){.tiles.main{grid-template-columns:repeat(4,minmax(0,1fr))}.tiles.main .tile{min-height:72px}}
+@media(min-width:640px){.tiles.main>.tile{flex:0 0 calc((100% - 30px)/4)}}
 .wifi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}
 .wifi svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round}
 .wifi b{display:block;font-size:18px;font-weight:500}.wifi span{display:block;font-size:15.5px;color:var(--mute)}.wifi strong{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
