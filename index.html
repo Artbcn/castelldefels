@@ -296,14 +296,14 @@ function home(){const t=T[L],x=X[L];
  <div class="rows"><article class="r"><h3>${esc(t.stT)}</h3>${mins(3)}<p>${esc(t.stP)}</p><div class="acts">${go(dirUrl("Estació de Castelldefels",true),ml())}</div></article>${near.map(row).join("")}</div>
  ${contact()}`}
 function contact(){const t=T[L],x=X[L];
- return `<section class="contact"><h3>${esc(t.helpT)}</h3><p>${esc(t.helpL)}</p><p>contact@artapartmentsbcn.com · +34 681 920 239</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="go" href="tel:+34681920239">${esc(x.call)}</a><a class="go" style="background:transparent;border:1px solid rgba(255,255,255,.35)" href="mailto:contact@artapartmentsbcn.com">${esc(x.mail)}</a></div></section>`}
+ return `<section class="contact"><h3>${esc(t.helpT)}</h3><p>${esc(t.helpL)}</p><p>contact@artapartmentsbcn.com<br>+34 681 920 239 · +34 681 920 244</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="go" href="tel:+34681920239">${esc(x.call)} · 681 920 239</a><a class="go" href="tel:+34681920244">${esc(x.call)} · 681 920 244</a><a class="go" style="background:transparent;border:1px solid rgba(255,255,255,.35)" href="mailto:contact@artapartmentsbcn.com">${esc(x.mail)}</a></div></section>`}
 function view(k){const t=T[L],x=X[L];
  if(C[k]){const items=P.filter(p=>p.c===k).sort((a,b)=>(a.t||(a.near?5:99))-(b.t||(b.near?5:99)));return head(k,"local")+`<div class="rows">${items.map(row).join("")}</div><p class="note">${esc(t.note)}</p>`}
  if(k==="access")return head(k)+`<p class="lead">${esc(x.accL)}</p>
   <ol class="steps">${x.accSteps.map((s,j)=>`<li><span class="num">${j+1}</span><span>${esc(s)}</span></li>`).join("")}</ol>
   <div class="rows" style="margin-top:10px">${vid("puerta",0)}</div>
   <p class="lead" style="margin-top:14px">${esc(x.accApp)}</p><div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">${go(IOS_URL,x.ios)}${go(AND_URL,x.android)}</div>
-  <div class="big" style="margin-top:14px"><p style="color:#fff;font-size:17px">${esc(x.accNote)}</p><p>${esc(x.accHelp)}</p><a class="go" href="tel:+34681920239">${esc(x.call)} · +34 681 920 239</a></div>`;
+  <div class="big" style="margin-top:14px"><p style="color:#fff;font-size:17px">${esc(x.accNote)}</p><p>${esc(x.accHelp)}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="go" href="tel:+34681920239">${esc(x.call)} · +34 681 920 239</a><a class="go" href="tel:+34681920244">${esc(x.call)} · +34 681 920 244</a></div></div>`;
  if(k==="building")return head(k)+`<p class="lead">${esc(x.bldL)}</p>${wifi()}<div class="photo"><img src="img/piscina2.jpg" alt=""></div>
   <div class="rows" style="margin-top:12px">${x.fac.filter((f,j)=>j!==1).map(f=>`<article class="r"><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></article>`).join("")}</div>
   <article class="r" style="margin-top:10px"><h3>${esc(x.fac[1][0])}</h3><p>${esc(x.fac[1][1])}</p><div class="acts">${go(WT_IOS,"Washtur · "+x.ios,1)}${go(WT_AND,"Washtur · "+x.android,1)}</div><p>${esc(x.lavWhere)}</p><img class="lav" src="img/lavanderia.jpg" alt=""></article>
